@@ -23,16 +23,18 @@ npm install
 npm run dev
 ```
 
-## Deploy (Cloudflare Pages)
-- Framework preset: none. Build command `npm run build`, output directory `dist`.
-- No `404.html` is shipped, so Pages serves `index.html` for every path (SPA routing works).
+## Deploy (Cloudflare Workers)
+`wrangler.jsonc` serves `dist/` as static assets, with unknown paths falling back to `index.html` so routes like `/about` work on reload.
+- Build command `npm run build`, deploy command `npx wrangler deploy`, path `/` (the repo root).
+- Production branch: `mv27`. Node comes from `.nvmrc`.
+- The `name` in `wrangler.jsonc` must match the project name in the dashboard.
 
 ## Domain (is-a.dev)
 1. Fork https://github.com/is-a-dev/register and add `domains/madhavbiju.json`:
    ```json
    {
      "owner": { "username": "madhavbiju" },
-     "records": { "CNAME": "<your-project>.pages.dev" }
+     "records": { "CNAME": "<project>.<your-subdomain>.workers.dev" }
    }
    ```
-2. Open the PR. Once merged, add `madhavbiju.is-a.dev` under the Pages project's Custom domains.
+2. Open the PR. Once merged, add `madhavbiju.is-a.dev` under the Worker's Settings → Domains & Routes.
