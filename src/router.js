@@ -13,7 +13,7 @@ const router = createRouter({
     { path: '/contact', component: Contact, meta: { title: 'Contact | Madhav Biju' } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to, from, saved) => saved || { top: 0 }, // Back/Forward restore the old position
 })
 
 router.afterEach((to) => { document.title = to.meta.title })

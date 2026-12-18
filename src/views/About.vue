@@ -3,19 +3,16 @@ import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import Lanyard from '../components/Lanyard.vue'
 import { about, experience, education, skills } from '../content.js'
 
-// Wide screens: the card always hangs beside the text. Narrow screens: a button drops it into an overlay.
-const wideQuery = window.matchMedia('(width > 1100px)')
+// Wide screens with a mouse: the card hangs beside the text and only grabs the pointer over the card.
+// Everything else (phones, touch tablets): a button opens it in a modal <dialog> that takes every touch.
+const wideQuery = window.matchMedia('(width > 1100px) and (hover: hover)')
 const wide = ref(wideQuery.matches)
 const showCard = ref(false)
-const onWide = e => { wide.value = e.matches; if (e.matches) showCard.value = false }
-const onKey = e => { if (e.key === 'Escape') showCard.value = false }
-watch(showCard, v => { document.documentElement.style.overflow = v ? 'hidden' : '' })
-onMounted(() => { wideQuery.addEventListener('change', onWide); window.addEventListener('keydown', onKey) })
-onBeforeUnmount(() => {
-  wideQuery.removeEventListener('change', onWide)
-  window.removeEventListener('keydown', onKey)
-  document.documentElement.style.overflow = ''
-})
+const card = ref(null)
+const onWide = e => { wide.value = e.matches; showCard.value = false }
+watch(showCard, v => (v ? card.value?.showModal() : card.value?.close()))
+onMounted(() => wideQuery.addEventListener('change', onWide))
+onBeforeUnmount(() => wideQuery.removeEventListener('change', onWide))
 </script>
 
 <template>
@@ -28,7 +25,7 @@ onBeforeUnmount(() => {
 
     <h2>Experience</h2>
     <ul>
-      <li v-for="e in experience" :key="e.role">
+      <li v-for="e in experience" :key="e.role + e.org">
         <span><span class="role">{{ e.role }}</span> <span class="org">· {{ e.org }}</span></span>
         <span class="when">{{ e.when }}</span>
       </li>
@@ -36,7 +33,7 @@ onBeforeUnmount(() => {
 
     <h2>Education</h2>
     <ul>
-      <li v-for="e in education" :key="e.role">
+      <li v-for="e in education" :key="e.role + e.org">
         <span class="role">{{ e.role }}</span>
         <span class="org">{{ e.org }}</span>
         <span class="when">{{ e.when }}</span>
@@ -53,13 +50,11 @@ onBeforeUnmount(() => {
   </main>
   <!-- desktop: full-page layer so the swinging card is never clipped; it only grabs the pointer over the card -->
   <aside v-if="wide"><Lanyard /></aside>
-  <!-- narrow screens: overlay with the card centred; the canvas takes every touch so the card can be dragged -->
-  <Transition name="card">
-    <aside v-if="!wide && showCard" class="overlay" role="dialog" aria-label="ID card">
-      <Lanyard :anchor="0.5" :pass-through="false" />
-      <button class="close" type="button" @click="showCard = false">Close ✕</button>
-    </aside>
-  </Transition>
+  <!-- other screens: modal dialog with the card centred; the canvas takes every touch; three.js loads on first open -->
+  <dialog v-if="!wide" ref="card" class="overlay" aria-label="ID card" @close="showCard = false">
+    <Lanyard v-if="showCard" :anchor="0.5" :pass-through="false" />
+    <button class="close" type="button" @click="showCard = false">Close ✕</button>
+  </dialog>
 </template>
 
 <style scoped>
@@ -79,10 +74,11 @@ li > span { display: block; }
 .stack dd { margin: 0; }
 @media (width <= 600px) { .stack { grid-template-columns: 1fr; gap: .15rem; } .stack dd { margin-bottom: .75rem; } }
 aside { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-/* above the header (z 2) so the close button and strap aren't covered */
-.overlay { z-index: 3; pointer-events: auto; background: rgba(18, 20, 22, .75); }
+/* full-screen modal; undo the browser's default dialog box */
+.overlay { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  color: inherit; background: rgba(18, 20, 22, .75); }
+.overlay[open] { animation: fade-in .25s; }
+.overlay::backdrop { background: transparent; }
 .close { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); font: inherit; font-size: 1.125rem;
   color: var(--txt-0); background: rgba(37, 39, 45, .9); border: 0; border-radius: 999px; padding: .6rem 1.25rem; cursor: pointer; }
-.card-enter-active, .card-leave-active { transition: opacity .25s; }
-.card-enter-from, .card-leave-to { opacity: 0; }
 </style>

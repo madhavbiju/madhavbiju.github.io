@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, onBeforeUnmount, ref } from 'vue'
-import { name, role, company, site } from '../content.js'
+import { name, experience, site } from '../content.js'
 import { heatColors } from './heatColors.js'
 import photoUrl from '../assets/photo.webp'
 
@@ -52,8 +52,9 @@ function drawFace(back, photo) {
   g.fillText(name, 76, 1150)
   g.fillStyle = '#7c879c'
   g.font = '400 44px "JetBrains Mono Variable", monospace'
-  g.fillText(role, 80, 1270)
-  g.fillText(company, 80, 1330)
+  const [job] = experience // current job: first entry in Experience
+  g.fillText(job.role, 80, 1270)
+  g.fillText(job.org, 80, 1330)
   return c.toDataURL('image/png')
 }
 

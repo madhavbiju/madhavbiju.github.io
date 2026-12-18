@@ -6,14 +6,12 @@
   --txt-2: #7c879c;
   --txt: #bdc7db;
   --txt-0: #dae2f1;
-  --blue: #26bbd9;
-  --purple: #6363ee;
-  --pink: #bd63ee;
+  --green: #6e8c3c; /* heatwave green, see components/heatColors.js */
   font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
   font-weight: 300;
 }
 * { box-sizing: border-box; }
-::selection { background: var(--blue); color: var(--bg); }
+::selection { background: var(--green); color: var(--txt-0); }
 @media (prefers-reduced-motion) {
   * { transition-duration: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
 }
@@ -21,15 +19,12 @@ html { scrollbar-width: thin; scrollbar-color: var(--bg-3) transparent; scrollba
 body { background: var(--bg); color: var(--txt); margin: 0; min-height: 100vh; height: 100%; overflow-x: hidden; }
 #app { display: flex; flex-direction: column; min-height: 100%; }
 
-h1, h2, h3, h4 { color: var(--txt-0); font-weight: 400; letter-spacing: -0.02em; line-height: 1.375; }
+h1, h2 { color: var(--txt-0); font-weight: 400; letter-spacing: -0.02em; line-height: 1.375; }
 h1 { font-size: 3rem; margin: 1rem 0 2rem; }
 h2 { font-size: 2rem; margin: 2.5rem 0 1rem; }
-h3 { font-size: 1.375rem; margin: 1.5rem 0 1rem; }
 p { font-size: 1.125rem; line-height: 1.75; margin: 1rem 0; }
 li { margin: .5rem 0; }
 a { color: inherit; text-decoration: none; }
-strong { font-weight: 600; }
-hr { border: none; border-top: 2px solid var(--bg-3); margin: 1.5rem 0; }
 .sub { color: var(--txt-2); }
 
 /* page shell shared by inner pages */
@@ -44,15 +39,14 @@ a.nav:hover, a.nav:focus-visible { color: var(--txt-0); text-decoration-color: c
 header a.nav { color: var(--txt-2); }
 header a.nav:hover, header a.nav:focus-visible, a.nav.router-link-exact-active { color: var(--txt-0); text-decoration-color: currentColor; }
 
-a.external { text-decoration: underline transparent 2px; transition: text-decoration-color .2s; }
-a.external .arrow { display: inline-block; margin-left: .5ch; transition: all .2s; }
-a.external:hover { text-decoration-color: var(--txt); }
-a.external:hover .arrow { transform: translate(.2em, -.2em); }
-
 @media (width <= 1000px) { :root { font-size: 87.5%; } }
 
 /* display font for the name */
 .display { font-family: 'Syne Variable', sans-serif; font-weight: 720; letter-spacing: -0.02em; }
+
+/* an open modal dialog (mobile menu, ID card) stops the page behind it from scrolling */
+html:has(dialog[open]) { overflow: hidden; }
+@keyframes fade-in { from { opacity: 0; } }
 
 /* every page's content fades in slowly when it mounts (route change or first load) */
 main { animation: page-in .9s ease-out both; }

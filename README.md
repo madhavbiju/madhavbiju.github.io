@@ -2,6 +2,22 @@
 
 Vue 3 + Vite portfolio. Edit copy in `src/content.js`.
 
+## Projects
+The Projects page renders `src/projects.json` in file order. Add an object to add a card:
+
+```json
+{
+  "name": "Project name",
+  "desc": "One or two sentences.",
+  "tech": ["Vue", "Laravel"],
+  "year": 2026,
+  "repo": "https://github.com/madhavbiju/…",
+  "live": "https://…"
+}
+```
+
+`tech`, `year`, `repo` and `live` are optional; the Live / Code links only show when set.
+
 ```bash
 npm install
 npm run dev

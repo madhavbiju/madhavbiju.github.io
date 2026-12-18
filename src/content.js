@@ -1,14 +1,12 @@
 // All site copy lives here. Edit freely.
 export const name = 'Madhav Biju'
-export const role = 'Software Engineer'
-export const company = 'Buy Me a Coffee'
 export const site = 'madhavbiju.is-a.dev'
-export const intro = "Hey there! I'm Madhav Biju. I build things for the web and like keeping them simple."
+export const intro = 'Building things that matter. Currently at Buy Me a Coffee.'
 
 export const about = [
-  "I'm a software engineer at Buy Me a Coffee, working on the product that helps creators get paid by their audience.",
-  'I studied computer science at Saintgits College of Engineering in Kottayam, Kerala. Back then I spent my nights building custom Android ROMs and tiny web apps.',
-  'I care about interfaces that feel fast and quiet, and about code that is easy to delete.',
+  "I'm a software engineer at Buy Me a Coffee, helping creators get paid for what they do.",
+  'Before that, I spent two years at Experion Technologies building web and desktop apps, and picked up a few awards along the way.',
+  'Outside work I build the things I want to use: a homelab control plane, a KDE widget that tracks flights overhead, a Telegram bot for job alerts. It started in college with custom ROMs and Android apps, and hasn\'t stopped since.',
 ]
 
 export const experience = [
@@ -26,16 +24,7 @@ export const skills = [
   { label: 'Tools', items: ['Git', 'Docker', 'AWS'] },
 ]
 
-export const projects = [
-  { name: 'Cherish OS for Violet', desc: 'AOSP-based custom ROM for the Redmi Note 7 Pro.', tech: 'AOSP, Android' },
-  { name: 'ReChat', desc: 'Real-time personal chat app.', tech: 'React, Firebase', url: 'https://github.com/madhavbiju' },
-  { name: 'Know Your Sadhya', desc: 'A small web game that teaches you how to serve a Kerala sadhya.', tech: 'HTML, CSS, JS' },
-  { name: 'Feedback Filler', desc: "Chrome extension that auto-fills Linways' feedback forms.", tech: 'Chrome extension' },
-  { name: 'Classes to Attend', desc: 'Flutter app that tells you how many classes you need to hit 75% attendance.', tech: 'Flutter' },
-  { name: 'Movie Recommendation System', desc: 'Predicts what a user will like based on movies they already liked.', tech: 'Python' },
-  { name: 'subNow()', desc: 'A simple page that shows which class is happening right now.', tech: 'HTML, JS' },
-  { name: 'Railway Reservation System', desc: 'View train schedules, book and cancel tickets.', tech: 'Java' },
-]
+// Projects live in src/projects.json.
 
 export const email = 'madhavbiju01@gmail.com'
 export const contactIntro = 'Have a project in mind, a question, or just want to say hi? My inbox is always open.'

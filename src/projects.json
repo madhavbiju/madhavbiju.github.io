@@ -1,0 +1,60 @@
+[
+  {
+    "name": "Flyby",
+    "desc": "KDE Plasma 6 widget that tracks flights overhead in real time, with airline, aircraft, route and altitude.",
+    "tech": ["QML", "KDE Plasma", "Flightradar24 API"],
+    "year": 2026,
+    "repo": "https://github.com/madhavbiju/Flyby"
+  },
+  {
+    "name": "homelabd",
+    "desc": "A lightweight, API-first control plane for Linux servers and homelabs: system monitoring, Docker and Compose management over a documented REST API.",
+    "tech": ["Go", "SQLite", "Docker"],
+    "year": 2026,
+    "repo": "https://github.com/madhavbiju/homelabd"
+  },
+  {
+    "name": "Park Track",
+    "desc": "Telegram bot that watches Technopark and Infopark job listings and sends a daily digest matching your keywords.",
+    "tech": ["Python", "PostgreSQL", "Telegram", "GitHub Actions"],
+    "year": 2026,
+    "repo": "https://github.com/madhavbiju/ParkTrack",
+    "live": "https://t.me/Park_Track_Bot"
+  },
+  {
+    "name": "WhoseTreat?",
+    "desc": "Mobile-first app for couples to track shared spending and see whose turn it is to treat next.",
+    "tech": ["React", "TypeScript", "Tailwind CSS", "Firebase"],
+    "year": 2026,
+    "repo": "https://github.com/madhavbiju/WhoseTreat"
+  },
+  {
+    "name": "KEAM College Predictor",
+    "desc": "Predicts likely Kerala engineering college allotments from rank and category, using previous years' KEAM data.",
+    "tech": ["JavaScript", "Tailwind CSS"],
+    "year": 2026,
+    "repo": "https://github.com/madhavbiju/Keam-College-Predictor",
+    "live": "https://keam-college-predictor.vercel.app"
+  },
+  {
+    "name": "FixMyCity",
+    "desc": "Open-source app to report civic issues like potholes and broken streetlights with a photo and location, shown on a map.",
+    "tech": ["Flutter", "Dart", "Firebase"],
+    "year": 2023,
+    "repo": "https://github.com/madhavbiju/FixMyCity"
+  },
+  {
+    "name": "Feedback Filler",
+    "desc": "Chrome extension that auto-fills Linways' feedback forms.",
+    "tech": ["JavaScript", "Chrome Extension"],
+    "year": 2022,
+    "repo": "https://github.com/madhavbiju/Feedback-Filler-Chrome-Extension"
+  },
+  {
+    "name": "Cherish OS for Violet",
+    "desc": "Android device tree for the Redmi Note 7 Pro, used to build Cherish OS, an AOSP-based custom ROM.",
+    "tech": ["AOSP", "Android", "C++"],
+    "year": 2022,
+    "repo": "https://github.com/madhavbiju/R_device_xiaomi_violet"
+  }
+]
